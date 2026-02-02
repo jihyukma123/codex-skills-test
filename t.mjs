@@ -4,14 +4,15 @@ const codex = new Codex();
 const thread = codex.startThread();
 console.log("starting turn");
 
-// 테스트용 스크립트 2개
-const testScript_1 = "review the code of the file 'process_orders.js. '";
+// 테스트용 스크립트
+const testScript_1 = "review the code in the file 'process_orders.js.'";
 const testScript_2 = "suggest refactors the react component 'Widget.jsx'";
 const testScript_3 = "what skills do you have?";
+const testScript_4 = "https://devocean.sk.com/blog/techBoardDetail.do?ID=167772&boardType=techBlog -> 미래 전망이 어떻대?";
 
 // SDK 호출
-const { events } = await thread.runStreamed(testScript_3);
-const showThinking = process.env.CODEX_SHOW_THINKING === "1";
+const { events } = await thread.runStreamed(testScript_1);
+const showThinking = true
 const showUsage = process.env.CODEX_SHOW_USAGE === "1";
 
 // streaming response
